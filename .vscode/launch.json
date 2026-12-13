@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Problem 1 (Circle Rasterization)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\Debug\\Problem1.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}\\Debug",
+      "environment": [],
+      "console": "integratedTerminal",
+      "preLaunchTask": "Build All (Debug Win32)"
+    },
+    {
+      "name": "Debug Problem 2 (Best-Fit Circle & Ellipse)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\Debug\\Problem2.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}\\Debug",
+      "environment": [],
+      "console": "integratedTerminal",
+      "preLaunchTask": "Build All (Debug Win32)"
+    },
+    {
+      "name": "Debug Unit Tests",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\Debug\\Tests.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}\\Debug",
+      "environment": [],
+      "console": "integratedTerminal",
+      "preLaunchTask": "Build All (Debug Win32)"
+    }
+  ]
+}

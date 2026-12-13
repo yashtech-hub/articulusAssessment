@@ -57,7 +57,16 @@ articulus-cpp-assignment/
 3. Select **Release | Win32** (or **Debug | Win32**) and build (`Ctrl+Shift+B`).
    - A post-build step automatically copies `Common/glut32.dll` into the output folder.
 
-### Option B: Command Line (MSBuild)
+### Option B: Visual Studio Code
+1. Open the `articulus-cpp-assignment` folder in VS Code (`code .`).
+2. Press `Ctrl+Shift+B` to run **Build All (Release Win32)**.
+3. Open the Command Palette (`Ctrl+Shift+P`) → **Tasks: Run Task** to run:
+   - **Run Problem 1 (Circle Rasterization)**
+   - **Run Problem 2 (Best-Fit Circle & Ellipse)**
+   - **Run Unit Tests**
+4. Or press `F5` (Run & Debug) to launch `Problem1.exe`, `Problem2.exe`, or `Tests.exe` with the Visual Studio Windows Debugger (`cppvsdbg`).
+
+### Option C: Command Line (MSBuild)
 From a PowerShell or Developer Command Prompt:
 
 ```powershell

@@ -1,0 +1,68 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build All (Release Win32)",
+      "type": "shell",
+      "command": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\MSBuild\\Current\\Bin\\MSBuild.exe",
+      "args": [
+        "${workspaceFolder}\\ArticulusAssignment.sln",
+        "/p:Configuration=Release",
+        "/p:Platform=Win32",
+        "/v:minimal"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Build All (Debug Win32)",
+      "type": "shell",
+      "command": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\MSBuild\\Current\\Bin\\MSBuild.exe",
+      "args": [
+        "${workspaceFolder}\\ArticulusAssignment.sln",
+        "/p:Configuration=Debug",
+        "/p:Platform=Win32",
+        "/v:minimal"
+      ],
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Run Problem 1 (Circle Rasterization)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\Release\\Problem1.exe",
+      "dependsOn": "Build All (Release Win32)",
+      "options": {
+        "cwd": "${workspaceFolder}\\Release"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Problem 2 (Best-Fit Circle & Ellipse)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\Release\\Problem2.exe",
+      "dependsOn": "Build All (Release Win32)",
+      "options": {
+        "cwd": "${workspaceFolder}\\Release"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Unit Tests",
+      "type": "shell",
+      "command": "${workspaceFolder}\\Release\\Tests.exe",
+      "dependsOn": "Build All (Release Win32)",
+      "options": {
+        "cwd": "${workspaceFolder}\\Release"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

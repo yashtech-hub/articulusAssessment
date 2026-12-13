@@ -1,0 +1,22 @@
+{
+  "version": 4,
+  "configurations": [
+    {
+      "name": "Win32 (MSVC)",
+      "includePath": [
+        "${workspaceFolder}/Common",
+        "${workspaceFolder}/Problem1_CircleRasterization",
+        "${workspaceFolder}/Problem2_BestFitCircle"
+      ],
+      "defines": [
+        "WIN32",
+        "_CONSOLE",
+        "GLUT_DISABLE_ATEXIT_HACK"
+      ],
+      "compilerPath": "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x86/cl.exe",
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "windows-msvc-x86"
+    }
+  ]
+}
