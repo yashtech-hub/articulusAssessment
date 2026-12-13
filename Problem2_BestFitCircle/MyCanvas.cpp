@@ -16,12 +16,17 @@ namespace
     constexpr GLubyte kRedG = 30;
     constexpr GLubyte kRedB = 30;
 
+    constexpr GLubyte kGreenR = 20;
+    constexpr GLubyte kGreenG = 155;
+    constexpr GLubyte kGreenB = 70;
+
     constexpr GLfloat kDefaultLineWidth = 1.3f;
     constexpr GLfloat kFitLineWidth = 2.5f;
 }
 
 MyCanvas::MyCanvas()
     : _hasCircleFit(false)
+    , _hasEllipseFit(false)
 {
 }
 
@@ -46,6 +51,36 @@ void MyCanvas::drawGrid()
     }
 }
 
+void MyCanvas::drawFittedEllipse(const EllipseFitResult& ellipse)
+{
+    static const int kNumSlices = 96;
+    static const double kTwoPi = 2.0 * std::atan2(0.0, -1.0);
+
+    const GeometryUtils::Point2D centerCanvas =
+        _grid.gridToCanvas(ellipse.center.x, ellipse.center.y);
+    const double spacing = _grid.getSpacing();
+    const double a = ellipse.semiMajor * spacing;
+    const double b = ellipse.semiMinor * spacing;
+    const double cosTheta = std::cos(ellipse.angleRadians);
+    const double sinTheta = std::sin(ellipse.angleRadians);
+
+    glColor3ub(kGreenR, kGreenG, kGreenB);
+    glLineWidth(kFitLineWidth);
+    glBegin(GL_LINE_LOOP);
+    for (int i = 0; i < kNumSlices; ++i) {
+        const double t = (kTwoPi * i) / kNumSlices;
+        const double localX = a * std::cos(t);
+        const double localY = b * std::sin(t);
+
+        const double px = centerCanvas.x + (localX * cosTheta - localY * sinTheta);
+        const double py = centerCanvas.y + (localX * sinTheta + localY * cosTheta);
+        const double glY = static_cast<double>(_height) - py;
+        glVertex2f(static_cast<GLfloat>(px + 0.5), static_cast<GLfloat>(glY + 0.5));
+    }
+    glEnd();
+    glLineWidth(kDefaultLineWidth);
+}
+
 void MyCanvas::display()
 {
     _grid.updateCanvasSize(static_cast<int>(_width), static_cast<int>(_height));
@@ -66,6 +101,10 @@ void MyCanvas::display()
             drawCircle(cx, cy, rPx, kRedR, kRedG, kRedB);
             glLineWidth(kDefaultLineWidth);
         }
+    }
+
+    if (_hasEllipseFit && _ellipseFit.valid) {
+        drawFittedEllipse(_ellipseFit);
     }
 
     swapBuffers();
@@ -96,6 +135,7 @@ void MyCanvas::onKeyboard(unsigned char key, int x, int y)
         const std::vector<GeometryUtils::Point2D> selected = _grid.getSelectedGridPoints();
         _circleFit = CircleFitter::fit(selected);
         _hasCircleFit = _circleFit.valid;
+        _hasEllipseFit = false;
 
         if (_circleFit.valid) {
             std::cout << "Best-fit circle: center=(" << _circleFit.center.x << ", "
@@ -106,11 +146,32 @@ void MyCanvas::onKeyboard(unsigned char key, int x, int y)
         refresh();
         break;
     }
+    case 'e':
+    case 'E': {
+        const std::vector<GeometryUtils::Point2D> selected = _grid.getSelectedGridPoints();
+        _ellipseFit = EllipseFitter::fit(selected);
+        _hasEllipseFit = _ellipseFit.valid;
+        _hasCircleFit = false;
+
+        if (_ellipseFit.valid) {
+            const double angleDeg = _ellipseFit.angleRadians * 180.0 / std::atan2(0.0, -1.0);
+            std::cout << "Best-fit ellipse: center=(" << _ellipseFit.center.x << ", "
+                      << _ellipseFit.center.y << "), a=" << _ellipseFit.semiMajor
+                      << ", b=" << _ellipseFit.semiMinor << ", angle=" << angleDeg << " deg"
+                      << std::endl;
+        } else {
+            std::cout << "Ellipse fit failed: " << _ellipseFit.errorMessage << std::endl;
+        }
+        refresh();
+        break;
+    }
     case 'c':
     case 'C':
         _grid.clearSelection();
         _hasCircleFit = false;
+        _hasEllipseFit = false;
         _circleFit = CircleFitResult{};
+        _ellipseFit = EllipseFitResult{};
         std::cout << "Grid cleared." << std::endl;
         refresh();
         break;

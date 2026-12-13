@@ -3,9 +3,10 @@
 
 #include "Canvas.h"
 #include "CircleFitter.h"
+#include "EllipseFitter.h"
 #include "GridModel.h"
 
-//! Custom canvas for Problem 2: interactive point selection and best-fit circle.
+//! Custom canvas for Problem 2: interactive point selection, best-fit circle, and best-fit ellipse.
 class MyCanvas : public Canvas
 {
 public:
@@ -18,10 +19,13 @@ public:
 
 private:
     void drawGrid();
+    void drawFittedEllipse(const EllipseFitResult& ellipse);
 
     GridModel _grid;
     CircleFitResult _circleFit;
+    EllipseFitResult _ellipseFit;
     bool _hasCircleFit;
+    bool _hasEllipseFit;
 };
 
 #endif // MyCanvas_h

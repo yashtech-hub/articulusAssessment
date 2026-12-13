@@ -93,6 +93,7 @@
     <ClCompile Include="..\Common\GeometryUtils.cpp" />
     <ClCompile Include="..\Common\GridModel.cpp" />
     <ClCompile Include="CircleFitter.cpp" />
+    <ClCompile Include="EllipseFitter.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MyCanvas.cpp" />
   </ItemGroup>
@@ -101,6 +102,7 @@
     <ClInclude Include="..\Common\GeometryUtils.h" />
     <ClInclude Include="..\Common\GridModel.h" />
     <ClInclude Include="CircleFitter.h" />
+    <ClInclude Include="EllipseFitter.h" />
     <ClInclude Include="MyCanvas.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
