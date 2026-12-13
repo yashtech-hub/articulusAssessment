@@ -31,8 +31,17 @@ Built with Visual Studio 2026 Build Tools (`v145`, Win32, `/W4`) in both `Debug`
 
 ## 3. Screenshots
 
-- [Initial 20 × 20 Grid](Screenshots/01_Initial_Grid.png)
-- [Problem 1 – Circle Rasterization](Screenshots/02_Circle_Rasterization.png)
-- [Problem 2 – Selected Grid Points](Screenshots/03_Selected_Points.png)
-- [Problem 2 – Best-Fit Circle](Screenshots/04_Best_Fit_Circle.png)
-- [Extra Credit – Best-Fit Ellipse](Screenshots/05_Best_Fit_Ellipse.png)
+### Initial 20 × 20 Grid
+![Initial Grid](Screenshots/01_Initial_Grid.png)
+
+### Problem 1 – Circle Rasterization
+![Circle Rasterization](Screenshots/02_Circle_Rasterization.png)
+
+### Problem 2 – Selected Grid Points
+![Selected Points](Screenshots/03_Selected_Points.png)
+
+### Problem 2 – Best-Fit Circle
+![Best-Fit Circle](Screenshots/04_Best_Fit_Circle.png)
+
+### Extra Credit – Best-Fit Ellipse
+![Best-Fit Ellipse](Screenshots/05_Best_Fit_Ellipse.png)
