@@ -1,8 +1,27 @@
-
 #include "MyCanvas.h"
+#include <cmath>
 #include <iostream>
 
+namespace
+{
+    constexpr GLubyte kGrayR = 150;
+    constexpr GLubyte kGrayG = 150;
+    constexpr GLubyte kGrayB = 150;
+
+    constexpr GLubyte kBlueR = 0;
+    constexpr GLubyte kBlueG = 90;
+    constexpr GLubyte kBlueB = 240;
+
+    constexpr GLubyte kRedR = 220;
+    constexpr GLubyte kRedG = 30;
+    constexpr GLubyte kRedB = 30;
+
+    constexpr GLfloat kDefaultLineWidth = 1.3f;
+    constexpr GLfloat kFitLineWidth = 2.5f;
+}
+
 MyCanvas::MyCanvas()
+    : _hasCircleFit(false)
 {
 }
 
@@ -10,43 +29,95 @@ MyCanvas::~MyCanvas()
 {
 }
 
+void MyCanvas::drawGrid()
+{
+    for (int i = 0; i < _grid.getPointCount(); ++i) {
+        const GridModel::GridPoint& pt = _grid.getPoint(i);
+        const GeometryUtils::Point2D pos =
+            _grid.gridToCanvas(static_cast<double>(pt.col), static_cast<double>(pt.row));
+        const GLint px = static_cast<GLint>(std::lround(pos.x));
+        const GLint py = static_cast<GLint>(std::lround(pos.y));
+
+        if (pt.selected) {
+            drawPoint(px, py, kBlueR, kBlueG, kBlueB);
+        } else {
+            drawPoint(px, py, kGrayR, kGrayG, kGrayB);
+        }
+    }
+}
+
 void MyCanvas::display()
 {
-    // Clear the canvas
+    _grid.updateCanvasSize(static_cast<int>(_width), static_cast<int>(_height));
+
     clear();
-    // -------------------------------------------------------------------------------------------
-    // Draw a gray point in the middle of the canvas
-    drawPoint(_width / 2, _height / 2, 127, 127, 127);
-    // Draw a red circle on the canvas
-    drawCircle(_width / 3, _height / 3, 50, 127, 0, 0);
-    // -------------------------------------------------------------------------------------------
-    // Make changes appear on screen
+    drawGrid();
+
+    if (_hasCircleFit && _circleFit.valid) {
+        const GeometryUtils::Point2D centerCanvas =
+            _grid.gridToCanvas(_circleFit.center.x, _circleFit.center.y);
+        const GLint cx = static_cast<GLint>(std::lround(centerCanvas.x));
+        const GLint cy = static_cast<GLint>(std::lround(centerCanvas.y));
+        const GLuint rPx =
+            static_cast<GLuint>(std::lround(_circleFit.radius * _grid.getSpacing()));
+
+        if (rPx >= 1) {
+            glLineWidth(kFitLineWidth);
+            drawCircle(cx, cy, rPx, kRedR, kRedG, kRedB);
+            glLineWidth(kDefaultLineWidth);
+        }
+    }
+
     swapBuffers();
 }
 
 void MyCanvas::onMouseButton(int button, int state, int x, int y)
 {
-    // Process mouse button events.
-    switch (button) {
-    case GLUT_LEFT_BUTTON:
-        std::cout << "Canvas::onMouseButton: " << state << ", " << x << ", " << y << std::endl;
-        break;
-    default:
-        break;
+    if (button != GLUT_LEFT_BUTTON || state != GLUT_DOWN) {
+        return;
     }
-    refresh();
+
+    _grid.updateCanvasSize(static_cast<int>(_width), static_cast<int>(_height));
+    const int nearestIndex = _grid.findNearestPoint(x, y);
+    if (nearestIndex >= 0) {
+        _grid.toggleSelected(nearestIndex);
+        refresh();
+    }
 }
 
 void MyCanvas::onKeyboard(unsigned char key, int x, int y)
 {
-    // Process keyboard events.
-    std::cout << "Canvas::onKeyboard: '" << key << "', " << x << ", " << y << std::endl;
+    (void)x;
+    (void)y;
+
     switch (key) {
+    case 'g':
+    case 'G': {
+        const std::vector<GeometryUtils::Point2D> selected = _grid.getSelectedGridPoints();
+        _circleFit = CircleFitter::fit(selected);
+        _hasCircleFit = _circleFit.valid;
+
+        if (_circleFit.valid) {
+            std::cout << "Best-fit circle: center=(" << _circleFit.center.x << ", "
+                      << _circleFit.center.y << "), radius=" << _circleFit.radius << std::endl;
+        } else {
+            std::cout << "Circle fit failed: " << _circleFit.errorMessage << std::endl;
+        }
+        refresh();
+        break;
+    }
+    case 'c':
+    case 'C':
+        _grid.clearSelection();
+        _hasCircleFit = false;
+        _circleFit = CircleFitResult{};
+        std::cout << "Grid cleared." << std::endl;
+        refresh();
+        break;
     case 27: // ESC
         exit(0);
         break;
     default:
         break;
     }
-    refresh();
 }
