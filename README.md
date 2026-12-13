@@ -20,7 +20,7 @@ Interactive 2D geometry applications written in C++ with OpenGL/GLUT on a 20 × 
 ## Folder Structure
 
 ```text
-articulus_Assessment/
+articulusAssessment/
 ├── ArticulusAssignment.sln                  # Solution containing Problem1, Problem2, and Tests
 ├── .vscode/                                 # VS Code build, run, debug, and IntelliSense setup
 ├── Common/                                  # Shared framework and math/grid modules
