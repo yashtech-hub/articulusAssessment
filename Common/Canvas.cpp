@@ -54,6 +54,9 @@ void Canvas::refresh()
 
 void Canvas::reshape(GLuint width, GLuint height)
 {
+    if (width == 0 || height == 0) {
+        return;
+    }
     _width = width;
     _height = height;
     glViewport(0, 0, _width, _height);
@@ -74,6 +77,12 @@ void Canvas::SetInstance(Canvas* instance)
     _instance.reset(instance);
 }
 
+void Canvas::onMouseMotion(int x, int y)
+{
+    (void)x;
+    (void)y;
+}
+
 void DisplayFunc()
 {
     Canvas::GetInstance().display();
@@ -92,6 +101,11 @@ void MouseFunc(int button, int state, int x, int y)
 void KeyboardFunc(unsigned char key, int x, int y)
 {
     Canvas::GetInstance().onKeyboard(key, x, y);
+}
+
+void MotionFunc(int x, int y)
+{
+    Canvas::GetInstance().onMouseMotion(x, y);
 }
 
 void Canvas::create(GLuint width, GLuint height, const std::string& title)
@@ -117,5 +131,6 @@ void Canvas::create(GLuint width, GLuint height, const std::string& title)
     glutReshapeFunc(ReshapeFunc);
     glutKeyboardFunc(KeyboardFunc);
     glutMouseFunc(MouseFunc);
+    glutMotionFunc(MotionFunc);
     Canvas::SetInstance(this);
 }

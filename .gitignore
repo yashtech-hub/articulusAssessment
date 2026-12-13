@@ -18,4 +18,3 @@ Win32/
 *.idb
 *.lastbuildstate
 *.exe
-!Tests/*.exe

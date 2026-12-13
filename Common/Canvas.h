@@ -37,6 +37,10 @@ public:
     //! \param x        Mouse X coordinate in pixels.
     //! \param y        Mouse Y coordinate in pixels.
     virtual void onMouseButton(int button, int state, int x, int y) = 0;
+    //! Receive and process mouse drag motion events while a button is held.
+    //! \param x        Mouse X coordinate in pixels.
+    //! \param y        Mouse Y coordinate in pixels.
+    virtual void onMouseMotion(int x, int y);
     //! Access the singleton canvas instance.
     static Canvas& GetInstance();
 protected:
